@@ -1,27 +1,32 @@
-# Blockchain-Based Academic Certificate Verification System
+# Academic Certificate Verification System
 
-A Solidity smart-contract learning project for registering fictional academic certificates and checking whether a submitted document hash matches the registered record.
+A Solidity prototype that verifies academic certificates using a SHA-256 document digest. The blockchain stores only the digest and minimal verification metadata, never the certificate file or student personal information.
 
-## Planned behaviour
-- Store a certificate record using a unique certificate ID.
-- Associate the record with a fictional student reference and document hash.
-- Reject duplicate certificate IDs.
-- Allow a verifier to check whether a submitted hash matches the stored hash.
-- Test successful and unsuccessful cases in Remix VM.
+## Features
+- Register a unique, non-zero SHA-256 digest.
+- Verify whether a digest is registered and active.
+- Return the issuing address and registration timestamp.
+- Allow only the original issuer to revoke a certificate.
+- Emit registration and revocation events.
 
-## Tools and safety
-- Solidity
+## Technology and safe testing
+- Solidity 0.8.20+
 - Remix IDE
-- Remix VM (simulated blockchain only)
-- SHA-256 hashes
+- Remix JavaScript VM (local simulation only)
 
-**Safety:** use fictional student information only. Do not connect a real wallet, use real cryptocurrency, or share private keys or seed phrases.
+**Safety:** use fictional certificate data and Remix VM only. Do not connect a real wallet, deploy to a public network, use cryptocurrency, or put real student information on-chain.
 
-## Planned repository contents
-Solidity contract source, test notes and results, Remix VM screenshots, technical report and this README.
+## Run in Remix
+1. Open https://remix.ethereum.org.
+2. Create AcademicCertificateVerification.sol and paste the contract from contracts/AcademicCertificateVerification.sol.
+3. Select Solidity compiler 0.8.20 or later and compile.
+4. In Deploy & Run Transactions, select Remix VM and deploy.
+5. Generate a SHA-256 digest off-chain from fictional text, for example: Fictional Student A | Diploma | 2026.
+6. Enter the 64 hexadecimal characters as bytes32, prefixed with 0x.
+7. Register the digest, then verify the same digest. It should be valid.
+8. Try registering it again; the duplicate should be rejected.
+9. Switch to another VM account and try revoking it; the call should be rejected.
+10. Switch back to the issuing account, revoke it, then verify again. It should be invalid and marked revoked.
 
-## Status
-Repository setup. Contract implementation, tests, screenshots and documentation are next.
-
-## Author
-KayitareDee
+## Limitations
+This is an educational proof of concept. It checks whether a submitted digest matches a record entered by an issuer; it does not independently prove that a certificate was genuinely awarded. A production system would need trusted issuer onboarding, governance, key management, privacy review, and secure document-hashing procedures.
